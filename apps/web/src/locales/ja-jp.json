@@ -40,6 +40,7 @@
             "detecting": "システムアーキテクチャを検出中...",
             "failure": "現在のアーキテクチャに対応するダウンロードリンクが見つかりませんでした",
             "archIncompatible": "現在のシステムアーキテクチャはサポートされていません",
+            "wineCompatible": "Wine での実行が必要",
             "archIncompatibleConfirm": {
                 "title": "ダウンロードを続行する前の確認（アーキテクチャ不一致）",
                 "warning": "現在のシステムで推奨されるダウンロードは {{recommended}} ですが、選択中は {{selected}} です。誤ったアーキテクチャは実行できません。続行しますか？",

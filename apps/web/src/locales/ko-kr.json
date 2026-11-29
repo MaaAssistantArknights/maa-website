@@ -40,6 +40,7 @@
             "detecting": "시스템 아키텍처 매칭 중...",
             "failure": "현재 아키텍처에서 사용 가능한 다운로드 링크를 찾을 수 없어요",
             "archIncompatible": "현재 시스템 아키텍처에서는 지원되지 않아요",
+            "wineCompatible": "Wine으로 실행해야 해요",
             "archIncompatibleConfirm": {
                 "title": "다운로드 계속 전 확인 (아키텍처 불일치)",
                 "warning": "현재 시스템에서 권장되는 다운로드는 {{recommended}}인데, 지금 선택한 항목은 {{selected}}예요. 잘못된 아키텍처는 실행되지 않아요. 계속할까요?",

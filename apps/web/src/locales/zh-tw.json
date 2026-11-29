@@ -40,6 +40,7 @@
             "detecting": "正在偵測系統架構...",
             "failure": "未找到您目前系統架構的可用下載連結",
             "archIncompatible": "不支援您目前的系統架構",
+            "wineCompatible": "需透過 Wine 執行",
             "archIncompatibleConfirm": {
                 "title": "繼續下載前確認（架構不相容）",
                 "warning": "目前偵測到的系統建議下載 {{recommended}}，但您選擇的是 {{selected}}。下載錯誤架構將無法執行，是否仍要繼續？",
