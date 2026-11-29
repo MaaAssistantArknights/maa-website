@@ -88,6 +88,15 @@ export const PLATFORMS: PlatformPredicate[] = [
   },
 ]
 
+// 检测到的平台 ID → 可通过 Wine 运行的同架构 Windows 版的平台 ID。
+// Linux 用户可用 Wine 运行 Windows 版，配合 MaaWineBridge 还能把调用转发给
+// Linux 原生 libMaaCore.so，因此这类平台不应被当作“不兼容架构”折叠进其他平台。
+// https://docs.maa.plus/zh-cn/manual/device/linux.html
+export const WINE_COMPATIBLE_PLATFORMS: Partial<Record<string, string>> = {
+  'linux-x64': 'windows-x64',
+  'linux-aarch64': 'windows-arm64',
+}
+
 // detectPlatform detects the platform of the current user and returns the
 // corresponding platform ID. The detector should be as accurate as possible,
 // and it should take account the user's architecture and OS.

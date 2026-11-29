@@ -40,6 +40,7 @@
             "detecting": "正在匹配系统架构...",
             "failure": "未找到当前架构的可用下载链接",
             "archIncompatible": "不支持您当前的系统架构",
+            "wineCompatible": "需通过 Wine 运行",
             "archIncompatibleConfirm": {
                 "title": "继续下载前确认（架构不匹配）",
                 "warning": "检测到当前系统推荐下载 {{recommended}}，您现在选择的是 {{selected}}。下载错误架构将无法运行，是否继续？",

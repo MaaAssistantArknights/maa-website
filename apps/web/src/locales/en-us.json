@@ -40,6 +40,7 @@
             "detecting": "Detecting system architecture...",
             "failure": "No downloads available for your current architecture",
             "archIncompatible": "Incompatible with your system architecture",
+            "wineCompatible": "Requires Wine",
             "archIncompatibleConfirm": {
                 "title": "Continue Download Confirmation (Incompatible Architecture)",
                 "warning": "Recommended download is {{recommended}}, but {{selected}} is currently selected. The application will not run if the architecture is incorrect. Continue?",

@@ -7,6 +7,7 @@ import {
   DetectionFailedSymbol,
   PLATFORMS,
   ResolvedPlatform,
+  WINE_COMPATIBLE_PLATFORMS,
   detectPlatform,
 } from '@/utils/detect'
 import mdiAlertCircle from '@iconify/icons-mdi/alert-circle'
@@ -891,43 +892,67 @@ export const DownloadButtons: FC<{
       .join(' ')
   }, [detectedPlatform, t])
 
+  // 检测到 Linux 时，同架构的 Windows 版可通过 Wine 运行：
+  // 与当前平台一样默认展示，且不触发架构不兼容确认
+  const wineCompatiblePlatformId =
+    typeof envPlatformId === 'string'
+      ? WINE_COMPATIBLE_PLATFORMS[envPlatformId]
+      : undefined
+  const wineCompatiblePlatform = useMemo(
+    () =>
+      validPlatforms.find(
+        (platform) => platform.platform.id === wineCompatiblePlatformId,
+      ),
+    [validPlatforms, wineCompatiblePlatformId],
+  )
+
   const renderPlatformButton = useCallback(
     (platform: ResolvedPlatform) => {
       const isCurrentPlatform = platform.platform.id === envPlatformId
+      const isWineCompatiblePlatform =
+        platform.platform.id === wineCompatiblePlatformId
       const shouldConfirmIncompatibleDownload =
         !!envPlatformId &&
         envPlatformId !== DetectionFailedSymbol &&
-        !isCurrentPlatform
+        !isCurrentPlatform &&
+        !isWineCompatiblePlatform
+
+      // 按钮下方的提示槽位：当前平台留空；Wine 兼容平台常驻运行环境提示；
+      // 其余平台仅在展开其他平台后显示红色警告
+      let footer: ReactNode = null
+      if (isWineCompatiblePlatform) {
+        footer = (
+          <span className="inline-flex whitespace-nowrap text-black/70 dark:text-white/70">
+            {t('release.platformDetect.wineCompatible')}
+          </span>
+        )
+      } else if (!isCurrentPlatform) {
+        footer = (
+          <motion.span
+            className="inline-flex items-center whitespace-nowrap text-red-500 dark:text-red-400"
+            initial={{ opacity: 0, y: -10 }}
+            animate={viewAll ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
+            transition={{
+              duration: 0.4,
+              ease: 'easeOut',
+              delay: viewAll ? 0.3 : 0,
+            }}
+            style={{ display: 'inline-flex' }}
+          >
+            <Icon
+              icon={mdiAlertCircle}
+              className="mr-1 shrink-0"
+              width="14"
+              height="14"
+            />
+            {t('release.platformDetect.archIncompatible')}
+          </motion.span>
+        )
+      }
 
       return (
         <motion.div layout key={platform.platform.id}>
-          <DownloadButtonColumn
-            footer={
-              !isCurrentPlatform ? (
-                <motion.span
-                  className="inline-flex items-center whitespace-nowrap text-red-500 dark:text-red-400"
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={
-                    viewAll ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }
-                  }
-                  transition={{
-                    duration: 0.4,
-                    ease: 'easeOut',
-                    delay: viewAll ? 0.3 : 0,
-                  }}
-                  style={{ display: 'inline-flex' }}
-                >
-                  <Icon
-                    icon={mdiAlertCircle}
-                    className="mr-1 shrink-0"
-                    width="14"
-                    height="14"
-                  />
-                  {t('release.platformDetect.archIncompatible')}
-                </motion.span>
-              ) : null
-            }
-          >
+          <DownloadButtonColumn footer={footer}>
             <DownloadButton
               platform={platform}
               requiresCompatibilityConfirm={shouldConfirmIncompatibleDownload}
@@ -938,7 +963,13 @@ export const DownloadButtons: FC<{
         </motion.div>
       )
     },
-    [detectedPlatformLabel, envPlatformId, viewAll, t],
+    [
+      detectedPlatformLabel,
+      envPlatformId,
+      viewAll,
+      t,
+      wineCompatiblePlatformId,
+    ],
   )
 
   const innerContent = useMemo<React.ReactNode>(() => {
@@ -1015,14 +1046,20 @@ export const DownloadButtons: FC<{
     </GlowButton>
   )
 
-  // 窄屏下只保留当前平台的下载按钮和 Mirror酱，并省去提示槽位以节省高度
+  // 窄屏下只保留当前平台的下载按钮、Wine 兼容平台的下载按钮和 Mirror酱，并省去提示槽位以节省高度
+  // （Wine 兼容平台的提示是运行环境说明，不能省）
+  // 各按钮独立渲染：发行版缺少当前平台的原生包时宽屏仍会展示 Wine 兼容平台，
+  // 窄屏不能因为当前平台按钮缺席就什么都不显示
   if (isWidthOverflow) {
-    return detectedPlatform ? (
+    return (
       <>
-        <DownloadButton platform={detectedPlatform} isCurrentPlatform />
-        {mirrorchyanAvailable && renderMirrorchyanButton()}
+        {detectedPlatform && (
+          <DownloadButton platform={detectedPlatform} isCurrentPlatform />
+        )}
+        {wineCompatiblePlatform && renderPlatformButton(wineCompatiblePlatform)}
+        {detectedPlatform && mirrorchyanAvailable && renderMirrorchyanButton()}
       </>
-    ) : null
+    )
   }
 
   // 原来的逻辑是 当`ViewAll=true`时使用`allPlatformDownloadBtns`进行替换，把整个第一行（下载，查看全部，mirror酱）替换为全部平台的下载渠道按钮。
@@ -1042,6 +1079,9 @@ export const DownloadButtons: FC<{
       >
         <AnimatePresence mode="popLayout">
           {innerContent}
+
+          {wineCompatiblePlatform &&
+            renderPlatformButton(wineCompatiblePlatform)}
 
           {mirrorchyanAvailable && (
             <motion.div
@@ -1100,7 +1140,11 @@ export const DownloadButtons: FC<{
         className="w-full flex flex-wrap justify-center gap-4"
       >
         {validPlatforms
-          .filter((p) => p.platform.id !== envPlatformId)
+          .filter(
+            (p) =>
+              p.platform.id !== envPlatformId &&
+              p.platform.id !== wineCompatiblePlatformId,
+          )
           .map(renderPlatformButton)}
       </motion.div>
     </motion.div>
