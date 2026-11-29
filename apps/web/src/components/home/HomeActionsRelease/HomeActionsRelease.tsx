@@ -1048,14 +1048,18 @@ export const DownloadButtons: FC<{
 
   // 窄屏下只保留当前平台的下载按钮、Wine 兼容平台的下载按钮和 Mirror酱，并省去提示槽位以节省高度
   // （Wine 兼容平台的提示是运行环境说明，不能省）
+  // 各按钮独立渲染：发行版缺少当前平台的原生包时宽屏仍会展示 Wine 兼容平台，
+  // 窄屏不能因为当前平台按钮缺席就什么都不显示
   if (isWidthOverflow) {
-    return detectedPlatform ? (
+    return (
       <>
-        <DownloadButton platform={detectedPlatform} isCurrentPlatform />
+        {detectedPlatform && (
+          <DownloadButton platform={detectedPlatform} isCurrentPlatform />
+        )}
         {wineCompatiblePlatform && renderPlatformButton(wineCompatiblePlatform)}
-        {mirrorchyanAvailable && renderMirrorchyanButton()}
+        {detectedPlatform && mirrorchyanAvailable && renderMirrorchyanButton()}
       </>
-    ) : null
+    )
   }
 
   // 原来的逻辑是 当`ViewAll=true`时使用`allPlatformDownloadBtns`进行替换，把整个第一行（下载，查看全部，mirror酱）替换为全部平台的下载渠道按钮。
