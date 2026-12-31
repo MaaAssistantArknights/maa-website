@@ -42,7 +42,7 @@ const HomeLink: FC<{
       <div className="text-lg h-6 w-6 rounded-xs overflow-hidden shrink-0 mr-2">
         {icon}
       </div>
-      <span className="text-base whitespace-nowrap">{title}</span>
+      <span className="text-base min-w-0 wrap-anywhere">{title}</span>
       <div className="flex-1 min-w-[10px]" />
       <Icon icon={chevronRight} className="text-lg shrink-0" />
     </a>
@@ -141,6 +141,15 @@ export const HomeLinks = forwardRef<HTMLDivElement, HomeLinksProps>(
       // 如果未显示链接或没有关闭回调，不需要监听点击事件
       if (!showLinks || !onClose) return
 
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') {
+          onClose()
+          document
+            .querySelector<HTMLButtonElement>('.friend-link-button')
+            ?.focus()
+        }
+      }
+
       const handleOutsideClick = (event: MouseEvent) => {
         const panel = ref as React.RefObject<HTMLDivElement | null>
         if (!panel.current) return
@@ -163,9 +172,11 @@ export const HomeLinks = forwardRef<HTMLDivElement, HomeLinksProps>(
 
       // 添加点击事件监听，使用捕获阶段避免与其他点击事件冲突
       document.addEventListener('click', handleOutsideClick, true)
+      document.addEventListener('keydown', handleKeyDown)
 
       return () => {
         document.removeEventListener('click', handleOutsideClick, true)
+        document.removeEventListener('keydown', handleKeyDown)
       }
     }, [ref, showLinks, onClose])
 
@@ -203,7 +214,7 @@ export const HomeLinks = forwardRef<HTMLDivElement, HomeLinksProps>(
 
           // 获取内容实际宽度（加上一些内边距）
           const contentWidth = Math.min(
-            Math.max(panel.current.scrollWidth, 240), // 至少240px宽，最多不超过面板宽度
+            Math.max(panel.current.offsetWidth, 240), // 包含滚动条预留宽度
             480, // 最大宽度限制为480px
           )
 
@@ -281,13 +292,14 @@ export const HomeLinks = forwardRef<HTMLDivElement, HomeLinksProps>(
       }
 
       // 初始执行一次定位
-      setTimeout(positionLinksPanel, 50) // 添加小延迟确保DOM已更新
+      const timer = setTimeout(positionLinksPanel, 50) // 添加小延迟确保DOM已更新
 
       // 监听窗口大小变化和滚动事件，重新计算位置
       window.addEventListener('resize', positionLinksPanel)
       window.addEventListener('scroll', positionLinksPanel)
 
       return () => {
+        clearTimeout(timer)
         window.removeEventListener('resize', positionLinksPanel)
         window.removeEventListener('scroll', positionLinksPanel)
       }
@@ -296,22 +308,23 @@ export const HomeLinks = forwardRef<HTMLDivElement, HomeLinksProps>(
     return (
       <div
         ref={ref}
+        inert={!showLinks}
         className={clsx(
-          'fixed min-w-60 rounded-xl transition-all duration-300 z-50',
+          'fixed min-w-60 overflow-y-auto overscroll-contain rounded-xl transition-all duration-300 z-50',
           theme === 'dark' ? 'text-[#eee] bg-black' : 'text-gray-800 bg-white',
           styles.root,
         )}
         style={{ opacity: 0 }} // 初始状态为隐藏
       >
         <div className="pt-4 pb-4 px-4">
-          <h1 className="text-2xl font-bold mb-3 px-2 whitespace-nowrap">
+          <h2 className="text-2xl font-bold mb-3 px-2 whitespace-nowrap">
             {t('references.friendLinks')}
             <span
               className={`text-sm ml-4 font-bold opacity-80 tracking-wider ${theme === 'dark' ? '' : 'text-gray-700'}`}
             >
               LINKS
             </span>
-          </h1>
+          </h2>
           <div className="flex flex-col gap-2 pb-2">
             {LINKS.map((link) => {
               return (
@@ -321,11 +334,7 @@ export const HomeLinks = forwardRef<HTMLDivElement, HomeLinksProps>(
                   title={t(link.title)}
                   icon={
                     typeof link.icon === 'string' ? (
-                      <img
-                        src={link.icon}
-                        alt={t(link.title)}
-                        className="h-6 w-6"
-                      />
+                      <img src={link.icon} alt="" className="h-6 w-6" />
                     ) : (
                       <Icon icon={link.icon} className="h-6 w-6" />
                     )

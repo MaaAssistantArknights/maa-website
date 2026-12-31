@@ -14,6 +14,7 @@ import mdiAlertCircle from '@iconify/icons-mdi/alert-circle'
 import mdiClose from '@iconify/icons-mdi/close'
 import mdiDownload from '@iconify/icons-mdi/download'
 import mdiLoading from '@iconify/icons-mdi/loading'
+import mdiMonitor from '@iconify/icons-mdi/monitor'
 import type { IconifyIcon } from '@iconify/react'
 import { Icon } from '@iconify/react'
 
@@ -39,7 +40,8 @@ import {
 import { useMount } from 'react-use'
 
 // 下载区各按钮统一的最小高度类，保证一排按钮高度一致
-const downloadButtonClassName = 'min-h-[4.75rem] items-center'
+const downloadButtonClassName =
+  'min-h-[4.75rem] items-center max-[400px]:text-lg max-[400px]:px-4'
 
 // 下载区按钮的列容器：按钮 + 底部等高文字槽位（架构提示或占位），
 // 保证各列高度、对齐一致
@@ -168,7 +170,7 @@ const CompatibilityConfirmModal: FC<{
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className={clsx(
-              'relative w-full max-w-xl rounded-2xl border p-5 shadow-2xl',
+              'relative w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl border p-5 shadow-2xl',
               'dark:bg-zinc-900/95 dark:border-zinc-700 dark:text-zinc-100',
               'bg-white/95 border-stone-200 text-stone-900',
             )}
@@ -283,7 +285,7 @@ const CompatibilityFinalConfirmModal: FC<{
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className={clsx(
-              'relative w-full max-w-lg rounded-2xl border p-5 shadow-2xl',
+              'relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border p-5 shadow-2xl',
               'dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100',
               'bg-white border-stone-200 text-stone-900',
             )}
@@ -305,15 +307,21 @@ const CompatibilityFinalConfirmModal: FC<{
               </div>
             </div>
 
-            <div className="mt-5 flex justify-end gap-2">
-              <GlowButton bordered onClick={onConfirm}>
-                <span className="px-2 py-0.5 text-sm">{confirmText}</span>
+            <div className="mt-5 flex justify-end gap-2 max-sm:flex-col">
+              <GlowButton
+                bordered
+                onClick={onConfirm}
+                className="justify-center"
+              >
+                <span className="px-2 py-0.5 text-sm whitespace-normal">
+                  {confirmText}
+                </span>
               </GlowButton>
               <GlowButton
                 translucent
                 bordered
                 onClick={onClose}
-                className="allin-download-button relative isolate overflow-hidden *:relative *:z-10"
+                className="allin-download-button relative justify-center isolate overflow-hidden *:relative *:z-10"
               >
                 <span className="px-2 py-0.5 text-sm font-semibold">
                   {cancelText}
@@ -339,6 +347,15 @@ const AllPlatformsModal: FC<{
     'release.platformDetect.archIncompatibleConfirm.actions.cancel',
   )
 
+  useEffect(() => {
+    if (!open) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [open, onClose])
+
   return (
     <AnimatePresence>
       {open && (
@@ -360,7 +377,7 @@ const AllPlatformsModal: FC<{
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className={clsx(
-              'relative w-full max-w-2xl rounded-2xl border p-5 shadow-2xl',
+              'relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border p-5 shadow-2xl',
               'dark:bg-zinc-900/95 dark:border-zinc-700 dark:text-zinc-100',
               'bg-white/95 border-stone-200 text-stone-900',
             )}
@@ -396,19 +413,26 @@ const AllPlatformsModal: FC<{
               </p>
             </div>
 
-            <div className="mt-4 flex justify-end gap-2">
-              <GlowButton translucent bordered onClick={onClose}>
+            <div className="mt-4 flex justify-end gap-2 max-sm:flex-col">
+              <GlowButton
+                translucent
+                bordered
+                onClick={onClose}
+                className="justify-center"
+              >
                 <span className="px-3 py-1 text-sm">
                   {t(
                     'release.platformDetect.archIncompatibleConfirm.actions.cancel',
                   )}
                 </span>
               </GlowButton>
-              <GlowButton bordered onClick={onConfirm}>
-                <span className="px-3 py-1 text-sm">
-                  {t(
-                    'release.platformDetect.archIncompatibleConfirm.actions.confirm',
-                  )}
+              <GlowButton
+                bordered
+                onClick={onConfirm}
+                className="justify-center"
+              >
+                <span className="px-3 py-1 text-sm whitespace-normal">
+                  {t('release.buttonLabels.showPlatforms')}
                 </span>
               </GlowButton>
             </div>
@@ -518,9 +542,13 @@ const DownloadButton: FC<{
               'allin-download-button relative isolate overflow-hidden dark:text-white text-stone-800 *:relative *:z-10',
           )}
         >
-          <div className="flex flex-col items-start whitespace-nowrap">
+          <div className="flex flex-col items-start whitespace-normal text-left">
             <div className="flex items-center -ml-1">
-              <Icon icon={platform.platform.icon} fontSize="28px" />
+              <Icon
+                icon={platform.platform.icon}
+                fontSize="28px"
+                className="shrink-0"
+              />
               <span className="ml-2">
                 {t(platform.platform.title)}
                 <span className="mx-1 text-sm">
@@ -698,17 +726,14 @@ export const DownloadButtons: FC<{
   )
 
   const detectedPlatformLabel = useMemo(() => {
-    if (!detectedPlatform) {
+    // 即使本次发布缺少对应的安装包，也能在架构确认中显示检测结果。
+    const platform = PLATFORMS.find((p) => p.id === envPlatformId)
+    if (!platform) {
       return null
     }
 
-    return [
-      t(detectedPlatform.platform.title),
-      t(detectedPlatform.platform.subtitle),
-    ]
-      .filter(Boolean)
-      .join(' ')
-  }, [detectedPlatform, t])
+    return [t(platform.title), t(platform.subtitle)].filter(Boolean).join(' ')
+  }, [envPlatformId, t])
 
   // 检测到 Linux 时，同架构的 Windows 版可通过 Wine 运行：
   // 与当前平台一样默认展示，且不触发架构不兼容确认
@@ -747,7 +772,7 @@ export const DownloadButtons: FC<{
       } else if (!isCurrentPlatform) {
         footer = (
           <motion.span
-            className="inline-flex items-center whitespace-nowrap text-red-500 dark:text-red-400"
+            className="inline-flex items-center whitespace-nowrap text-red-700 dark:text-red-300"
             initial={{ opacity: 0, y: -10 }}
             animate={viewAll ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
             transition={{
@@ -853,7 +878,7 @@ export const DownloadButtons: FC<{
       className={className}
       href={`https://mirrorchyan.com/${mirrorchyanLang}/projects?rid=MAA&${mirrorchyanPlatformQuery}&channel=stable&source=maaplus-download`}
     >
-      <div className="text-sm">
+      <div className="text-sm whitespace-normal">
         <p>
           <i>{t('release.buttonLabels.mirrorchyanCDKPrompt')}</i>
         </p>
@@ -864,11 +889,65 @@ export const DownloadButtons: FC<{
     </GlowButton>
   )
 
-  // 窄屏下只保留当前平台的下载按钮、Wine 兼容平台的下载按钮和 Mirror酱，并省去提示槽位以节省高度
-  // （Wine 兼容平台的提示是运行环境说明，不能省）
-  // 各按钮独立渲染：发行版缺少当前平台的原生包时宽屏仍会展示 Wine 兼容平台，
-  // 窄屏不能因为当前平台按钮缺席就什么都不显示
+  const togglePlatforms = () => {
+    if (viewAll) {
+      setViewAll(false)
+    } else {
+      setAllPlatformsModalOpen(true)
+    }
+  }
+
+  const allPlatformsModal = (
+    <AllPlatformsModal
+      open={allPlatformsModalOpen}
+      title={t('release.buttonLabels.viewAllPlatforms')}
+      warning={t('release.buttonLabels.viewAllWarning')}
+      onClose={() => setAllPlatformsModalOpen(false)}
+      onConfirm={() => {
+        setAllPlatformsModalOpen(false)
+        setViewAll(true)
+      }}
+    />
+  )
+
+  // 窄屏优先显示本机或 Wine 兼容包，两者都没有时才提供跨设备入口。
   if (isWidthOverflow) {
+    if (!detectedPlatform && !wineCompatiblePlatform) {
+      return (
+        <>
+          <p className="text-center text-sm font-normal text-slate-700 dark:text-slate-200">
+            {t('release.platformDetect.noPackage')}
+          </p>
+          <button
+            type="button"
+            aria-expanded={viewAll}
+            onClick={togglePlatforms}
+            className="flex items-center justify-center gap-2 rounded-xl bg-sky-800 px-5 py-3 text-base font-medium text-white shadow-md hover:bg-sky-900 active:bg-sky-950 dark:bg-sky-300 dark:text-slate-950 dark:hover:bg-sky-200 dark:active:bg-sky-100"
+          >
+            <Icon icon={mdiMonitor} className="shrink-0" width="21" />
+            {viewAll
+              ? t('release.buttonLabels.collapse')
+              : t('release.buttonLabels.otherDevice')}
+          </button>
+          {allPlatformsModal}
+          {viewAll && (
+            <div className="grid w-full max-w-sm gap-2">
+              {validPlatforms.map((platform) => (
+                <DownloadButton
+                  key={platform.platform.id}
+                  platform={platform}
+                  requiresCompatibilityConfirm={
+                    envPlatformId !== DetectionFailedSymbol
+                  }
+                  detectedPlatformLabel={detectedPlatformLabel}
+                />
+              ))}
+            </div>
+          )}
+        </>
+      )
+    }
+
     return (
       <>
         {detectedPlatform && (
@@ -888,7 +967,7 @@ export const DownloadButtons: FC<{
     // 外层容器：改为纵向排列 (flex-col)，负责控制上下两排的整体高度和间距
     <motion.div
       layout="position" // ✅ 防止高度参与 layout 计算
-      className="w-full flex flex-col justify-center items-center gap-x-4 max-h-[50vh]"
+      className="w-full flex flex-col justify-center items-center gap-x-4"
     >
       {/* 第一排 */}
       <motion.div
@@ -928,13 +1007,7 @@ export const DownloadButtons: FC<{
               <GlowButton
                 bordered
                 className="items-center"
-                onClick={() => {
-                  if (viewAll) {
-                    setViewAll(false)
-                  } else {
-                    setAllPlatformsModalOpen(true)
-                  }
-                }}
+                onClick={togglePlatforms}
               >
                 <div className="text-base">
                   {viewAll
@@ -943,16 +1016,7 @@ export const DownloadButtons: FC<{
                 </div>
               </GlowButton>
             </DownloadButtonColumn>
-            <AllPlatformsModal
-              open={allPlatformsModalOpen}
-              title={t('release.buttonLabels.viewAllPlatforms')}
-              warning={t('release.buttonLabels.viewAllWarning')}
-              onClose={() => setAllPlatformsModalOpen(false)}
-              onConfirm={() => {
-                setAllPlatformsModalOpen(false)
-                setViewAll(true)
-              }}
-            />
+            {allPlatformsModal}
           </motion.div>
         </AnimatePresence>
       </motion.div>
@@ -960,6 +1024,7 @@ export const DownloadButtons: FC<{
       {/*这里便把条件渲染给去掉了，改成根据`viewAll`的值使用不同的动画。*/}
       <motion.div
         key="view-all-content"
+        inert={!viewAll}
         initial={false} // ✅ 防止首次动画
         animate={
           viewAll
@@ -1000,31 +1065,23 @@ export const HomeActionsReleaseErrorBoundary: ComponentType<
     render() {
       const { error } = this.state
       if (error) {
+        const { t } = this.props
         return (
-          <DownloadState
-            icon={mdiAlertCircle}
-            title={
-              <div className="flex flex-col ml-4">
-                <Trans
-                  key={i18n.language}
-                  i18nKey="release.buttonLabels.versionInfoLoadingError"
-                  components={{
-                    1: <span className="mb-2 block text-center" />,
-                    2: (
-                      <GlowButton
-                        className="mb-2"
-                        translucent
-                        bordered
-                        href="https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases"
-                      >
-                        <span className="text-sm" />
-                      </GlowButton>
-                    ),
-                  }}
-                />
-              </div>
-            }
-          />
+          <div className="flex flex-col items-center gap-3 py-4 text-center text-stone-800 dark:text-white">
+            <div role="alert" className="flex items-center gap-2 text-balance">
+              <Icon icon={mdiAlertCircle} className="shrink-0" width="22" />
+              {t('release.buttonLabels.versionInfoLoadingError')}
+            </div>
+            <GlowButton
+              translucent
+              bordered
+              href="https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases"
+            >
+              <span className="text-base whitespace-normal text-balance">
+                {t('release.buttonLabels.downloadFromGitHub')}
+              </span>
+            </GlowButton>
+          </div>
         )
       }
 

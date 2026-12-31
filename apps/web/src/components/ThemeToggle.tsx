@@ -2,13 +2,16 @@ import { useTheme } from '@/contexts/ThemeContext'
 
 import { AnimatePresence, motion } from 'framer-motion'
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 
 export const ThemeToggle: React.FC = () => {
   const { theme, toggleTheme } = useTheme()
+  const { t } = useTranslation()
 
   return (
     <motion.button
-      className="p-2 rounded-full bg-opacity-20 backdrop-blur-xs
+      type="button"
+      className="flex size-11 items-center justify-center rounded-full bg-opacity-20 backdrop-blur-xs
                 dark:bg-gray-800 dark:bg-opacity-30
                 bg-white border border-gray-200 dark:border-gray-700
                 text-gray-800 dark:text-white
@@ -16,7 +19,8 @@ export const ThemeToggle: React.FC = () => {
       onClick={toggleTheme}
       whileTap={{ scale: 0.95 }}
       whileHover={{ scale: 1.05 }}
-      aria-label="change theme"
+      aria-label={t('theme.darkMode')}
+      aria-pressed={theme === 'dark'}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

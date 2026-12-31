@@ -28,15 +28,19 @@
     "release": {
         "buttonLabels": {
             "download": "Download",
+            "otherDevice": "Choose a version for another device",
             "viewAll": "Other Platforms",
             "collapse": "Collapse",
             "viewAllPlatforms": "Other Platforms",
-            "viewAllWarning": "Do not expand other platforms unless you know what you're doing.",
+            "showPlatforms": "Show other platforms",
+            "viewAllWarning": "View other platforms if you’re downloading for another device or your system was detected incorrectly. MAA may not run if you choose the wrong architecture.",
             "mirrorchyanCDKPrompt": "Have a MirrorChyan CDK?",
             "mirrorchyanDownload": "Visit MirrorChyan for high-speed downloads",
-            "versionInfoLoadingError": "<1>Failed to load version information. You can try to</1><2>Download from GitHub Releases</2>"
+            "versionInfoLoadingError": "Couldn’t load version information",
+            "downloadFromGitHub": "Download from GitHub Releases"
         },
         "platformDetect": {
+            "noPackage": "No installer found for this device",
             "detecting": "Detecting system architecture...",
             "failure": "No downloads available for your current architecture",
             "archIncompatible": "Incompatible with your system architecture",
@@ -87,9 +91,12 @@
     "header": {
         "description": "<1>Arknights Assistant:</1> <2>Sanity Farming, Base Management and more,</2> <3>leaving NOTHING behind</3>"
     },
+    "theme": {
+        "darkMode": "Dark mode"
+    },
     "screenshots": {
         "render": {
-            "failure": "Failed to render MAA screenshots. Is GPU acceleration disabled?"
+            "failure": "The MAA preview couldn’t load. Refresh the page to try again."
         }
     },
     "footer": {

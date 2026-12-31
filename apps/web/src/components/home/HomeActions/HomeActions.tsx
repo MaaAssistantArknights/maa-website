@@ -48,10 +48,10 @@ export const HomeActions: FC<HomeActionsProps> = ({
 
   return (
     <div
-      className={`items-center absolute bottom-0 left-0 right-0 flex flex-col mx-8 ${isWidthOverflow ? 'mb-24' : 'mb-[7vh]'}`}
+      className={`relative order-2 mt-auto flex flex-col items-center mx-8 pt-4 ${isWidthOverflow ? 'mb-8' : 'mb-[7vh]'}`}
     >
       <motion.div
-        className={`items-center justify-center font-light flex-wrap relative ${isWidthOverflow ? 'flex flex-col gap-2' : 'flex flex-row gap-x-4 gap-y-2'}`}
+        className={`items-center justify-center font-light flex-wrap relative ${isWidthOverflow ? '-mx-4 flex flex-col gap-2' : 'flex flex-row gap-x-4 gap-y-2'}`}
         // layout
         layoutRoot
       >
@@ -72,10 +72,10 @@ export const HomeActions: FC<HomeActionsProps> = ({
 
       <div
         ref={containerRef} // 水平overflow检测锚点
-        className={`gap-4 items-center justify-center mt-4 flex max-h-[50vh] ${isWidthOverflow ? 'flex-row flex-wrap' : 'flex-row'}`}
+        className={`gap-4 items-center justify-center mt-4 flex ${isWidthOverflow ? 'flex-row flex-wrap' : 'flex-row'}`}
       >
         <GlowButton translucent href={docsLink} className="docs-highlight">
-          <div className="flex items-center -ml-1 text-sm font-medium text-sky-600 dark:text-sky-300">
+          <div className="flex items-center -ml-1 text-sm font-medium text-sky-800 dark:text-sky-300">
             <Icon icon={mdiDocument} fontSize="20px" />
             <span className="ml-2">{t('references.documentation')}</span>
           </div>
@@ -131,7 +131,7 @@ export const HomeActions: FC<HomeActionsProps> = ({
         </GlowButton>
       </div>
       <div
-        className={`text-xs leading-5 text-center dark:text-white/70 text-black/70 transition-colors duration-300 ${isWidthOverflow ? 'mt-6' : 'mt-8'}`}
+        className={`text-xs leading-5 text-center dark:text-white/70 text-black/70 transition-colors duration-300 ${isWidthOverflow ? 'mt-6 -mx-4' : 'mt-8'}`}
       >
         <Trans
           key={i18n.language}
@@ -139,7 +139,7 @@ export const HomeActions: FC<HomeActionsProps> = ({
           components={{
             1: (
               <motion.span
-                className="whitespace-nowrap inline-block"
+                className="inline-block text-balance"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, ease: 'easeOut', delay: 1.3 }}
@@ -147,7 +147,7 @@ export const HomeActions: FC<HomeActionsProps> = ({
             ),
             2: (
               <motion.span
-                className="whitespace-nowrap inline-block"
+                className="inline-block text-balance"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.4, ease: 'easeOut', delay: 1.4 }}

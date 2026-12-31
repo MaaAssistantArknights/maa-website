@@ -28,15 +28,19 @@
     "release": {
         "buttonLabels": {
             "download": "ダウンロード",
+            "otherDevice": "別の端末用のバージョンを選択",
             "viewAll": "他のプラットフォーム",
             "collapse": "折りたたむ",
             "viewAllPlatforms": "他のプラットフォーム",
-            "viewAllWarning": "自分が何をしているか理解していない限り、他のプラットフォームを展開しないでください。",
+            "showPlatforms": "他のプラットフォームを表示",
+            "viewAllWarning": "別の端末用にダウンロードする場合や、システムの判定が誤っている場合は、他のプラットフォームを表示できます。アーキテクチャが異なると、MAA が動作しないことがあります。",
             "mirrorchyanCDKPrompt": "Mirrorちゃん CDK をお持ちですか？",
             "mirrorchyanDownload": "Mirrorちゃん 高速ダウンロードへ",
-            "versionInfoLoadingError": "<1>バージョン情報の読み込みに失敗しました。<br />GitHub Releases からダウンロードを試みてください。</1><2>Github Release へダウンロードする</2>"
+            "versionInfoLoadingError": "バージョン情報を取得できませんでした",
+            "downloadFromGitHub": "GitHub Releases からダウンロード"
         },
         "platformDetect": {
+            "noPackage": "この端末に対応するパッケージが見つかりません",
             "detecting": "システムアーキテクチャを検出中...",
             "failure": "現在のアーキテクチャに対応するダウンロードリンクが見つかりませんでした",
             "archIncompatible": "現在のシステムアーキテクチャはサポートされていません",
@@ -87,9 +91,12 @@
     "header": {
         "description": "<1>「アークナイツ」ゲームアシスタント、</1><2>自動作戦、自動基地シフト、</2><3>日常を一括で放置</3>"
     },
+    "theme": {
+        "darkMode": "ダークモード"
+    },
     "screenshots": {
         "render": {
-            "failure": "MAA のスクリーンショットのレンダリングに失敗しました。GPU アクセラレーションが無効になっていますか？"
+            "failure": "MAA のプレビューを読み込めませんでした。ページを再読み込みしてください。"
         }
     },
     "footer": {

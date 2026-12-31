@@ -2,9 +2,9 @@
 import { useTheme } from '@/contexts/ThemeContext'
 import { getLanguageOption } from '@/i18n'
 import { useTexture } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
+import { Canvas, useFrame } from '@react-three/fiber'
 
-import { useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Mesh, Vector2 } from 'three'
 
@@ -33,7 +33,23 @@ function absInRange(num: number, center: number, delta: number) {
 
 const sidePanelRotationOffset = 0.15
 
-export function Screenshots() {
+export default function ScreenshotsCanvas() {
+  return (
+    <Canvas
+      camera={{ fov: 35, position: [0, -1, 14] }}
+      flat
+      linear
+      dpr={window.devicePixelRatio || 1.5}
+    >
+      <ambientLight intensity={1} />
+      <Suspense fallback={null}>
+        <Screenshots />
+      </Suspense>
+    </Canvas>
+  )
+}
+
+function Screenshots() {
   const { theme } = useTheme()
   const { i18n } = useTranslation()
   const languageFileName = getLanguageOption(i18n.language).languageFileName

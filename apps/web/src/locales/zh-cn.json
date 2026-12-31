@@ -28,15 +28,19 @@
     "release": {
         "buttonLabels": {
             "download": "下载",
+            "otherDevice": "为其他设备选择版本",
             "viewAll": "其他平台",
             "collapse": "收起",
             "viewAllPlatforms": "其他平台",
-            "viewAllWarning": "除非你知道自己在做什么，否则不要展开其他平台。",
+            "showPlatforms": "查看其他平台",
+            "viewAllWarning": "仅在为其他设备下载或系统识别有误时选择其他平台。选错架构可能导致 MAA 无法运行。",
             "mirrorchyanCDKPrompt": "已有 Mirror酱 CDK？",
             "mirrorchyanDownload": "前往 Mirror酱 高速下载",
-            "versionInfoLoadingError": "<1>载入版本信息失败。您可尝试</1><2>前往 GitHub Releases 下载</2>"
+            "versionInfoLoadingError": "无法获取版本信息",
+            "downloadFromGitHub": "前往 GitHub Releases 下载"
         },
         "platformDetect": {
+            "noPackage": "未找到适用于本机的安装包",
             "detecting": "正在匹配系统架构...",
             "failure": "未找到当前架构的可用下载链接",
             "archIncompatible": "不支持您当前的系统架构",
@@ -87,9 +91,12 @@
     "header": {
         "description": "<1>《明日方舟》小助手，</1><2>自动刷图、智能基建换班，</2><3>全日常一键长草</3>"
     },
+    "theme": {
+        "darkMode": "深色模式"
+    },
     "screenshots": {
         "render": {
-            "failure": "MAA 截图渲染失败；是否禁用了 GPU 加速？"
+            "failure": "MAA 预览加载失败，请刷新页面重试。"
         }
     },
     "footer": {
