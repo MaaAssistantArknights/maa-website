@@ -35,7 +35,8 @@
             "viewAllWarning": "View other platforms if you’re downloading for another device or your system was detected incorrectly. MAA may not run if you choose the wrong architecture.",
             "mirrorchyanCDKPrompt": "Have a MirrorChyan CDK?",
             "mirrorchyanDownload": "Visit MirrorChyan for high-speed downloads",
-            "versionInfoLoadingError": "<1>Failed to load version information. You can try to</1><2>Download from GitHub Releases</2>"
+            "versionInfoLoadingError": "Couldn’t load version information",
+            "downloadFromGitHub": "Download from GitHub Releases"
         },
         "platformDetect": {
             "detecting": "Detecting system architecture...",
@@ -87,6 +88,9 @@
     },
     "header": {
         "description": "<1>Arknights Assistant:</1> <2>Sanity Farming, Base Management and more,</2> <3>leaving NOTHING behind</3>"
+    },
+    "theme": {
+        "darkMode": "Dark mode"
     },
     "screenshots": {
         "render": {

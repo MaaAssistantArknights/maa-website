@@ -35,7 +35,8 @@
             "viewAllWarning": "仅在为其他设备下载或系统识别有误时选择其他平台。选错架构可能导致 MAA 无法运行。",
             "mirrorchyanCDKPrompt": "已有 Mirror酱 CDK？",
             "mirrorchyanDownload": "前往 Mirror酱 高速下载",
-            "versionInfoLoadingError": "<1>载入版本信息失败。您可尝试</1><2>前往 GitHub Releases 下载</2>"
+            "versionInfoLoadingError": "无法获取版本信息",
+            "downloadFromGitHub": "前往 GitHub Releases 下载"
         },
         "platformDetect": {
             "detecting": "正在匹配系统架构...",
@@ -87,6 +88,9 @@
     },
     "header": {
         "description": "<1>《明日方舟》小助手，</1><2>自动刷图、智能基建换班，</2><3>全日常一键长草</3>"
+    },
+    "theme": {
+        "darkMode": "深色模式"
     },
     "screenshots": {
         "render": {

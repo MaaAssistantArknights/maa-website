@@ -54,7 +54,7 @@ export const LanguageToggle: React.FC = () => {
         aria-controls="language-menu"
         aria-expanded={open}
         onClick={toggleDropdown}
-        className="px-4 py-2 rounded-lg border backdrop-blur-xs shadow-lg
+        className="min-h-11 px-4 py-2 rounded-lg border backdrop-blur-xs shadow-lg
                    dark:bg-slate-900/90 bg-stone-100/90
                    text-gray-800 dark:text-white/90
                    border-white/20 dark:border-white/20

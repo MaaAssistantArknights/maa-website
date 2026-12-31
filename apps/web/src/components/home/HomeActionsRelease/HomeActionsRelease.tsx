@@ -1013,31 +1013,23 @@ export const HomeActionsReleaseErrorBoundary: ComponentType<
     render() {
       const { error } = this.state
       if (error) {
+        const { t } = this.props
         return (
-          <DownloadState
-            icon={mdiAlertCircle}
-            title={
-              <div className="flex flex-col ml-4">
-                <Trans
-                  key={i18n.language}
-                  i18nKey="release.buttonLabels.versionInfoLoadingError"
-                  components={{
-                    1: <span className="mb-2 block text-center" />,
-                    2: (
-                      <GlowButton
-                        className="mb-2"
-                        translucent
-                        bordered
-                        href="https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases"
-                      >
-                        <span className="text-sm" />
-                      </GlowButton>
-                    ),
-                  }}
-                />
-              </div>
-            }
-          />
+          <div className="flex flex-col items-center gap-3 py-4 text-center text-stone-800 dark:text-white">
+            <div role="alert" className="flex items-center gap-2 text-balance">
+              <Icon icon={mdiAlertCircle} className="shrink-0" width="22" />
+              {t('release.buttonLabels.versionInfoLoadingError')}
+            </div>
+            <GlowButton
+              translucent
+              bordered
+              href="https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases"
+            >
+              <span className="text-base whitespace-normal text-balance">
+                {t('release.buttonLabels.downloadFromGitHub')}
+              </span>
+            </GlowButton>
+          </div>
         )
       }
 

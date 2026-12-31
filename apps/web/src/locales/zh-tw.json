@@ -35,7 +35,8 @@
             "viewAllWarning": "僅在為其他裝置下載或系統辨識有誤時選擇其他平台。選錯架構可能導致 MAA 無法執行。",
             "mirrorchyanCDKPrompt": "已經有 Mirror醬 CDK？",
             "mirrorchyanDownload": "前往 Mirror醬 高速下載",
-            "versionInfoLoadingError": "<1>載入版本資訊失敗。您可以</1><2>前往 GitHub Releases 下載</2>"
+            "versionInfoLoadingError": "無法取得版本資訊",
+            "downloadFromGitHub": "前往 GitHub Releases 下載"
         },
         "platformDetect": {
             "detecting": "正在偵測系統架構...",
@@ -87,6 +88,9 @@
     },
     "header": {
         "description": "<1>《明日方舟》小助手，</1><2>自動刷圖、智慧基建換班，</2><3>全日常一鍵長草</3>"
+    },
+    "theme": {
+        "darkMode": "深色模式"
     },
     "screenshots": {
         "render": {

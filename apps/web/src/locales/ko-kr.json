@@ -35,7 +35,8 @@
             "viewAllWarning": "다른 기기용으로 다운로드하거나 시스템이 잘못 감지된 경우 다른 플랫폼을 확인하세요. 아키텍처가 맞지 않으면 MAA가 실행되지 않을 수 있습니다.",
             "mirrorchyanCDKPrompt": "MirrorChyan CDK가 있나요?",
             "mirrorchyanDownload": "MirrorChyan 고속 다운로드로 이동",
-            "versionInfoLoadingError": "<1>버전 정보를 불러오지 못했습니다. 시도해 보세요</1><2>GitHub Releases에서 다운로드하기</2>"
+            "versionInfoLoadingError": "버전 정보를 불러오지 못했어요",
+            "downloadFromGitHub": "GitHub Releases에서 다운로드"
         },
         "platformDetect": {
             "detecting": "시스템 아키텍처 매칭 중...",
@@ -87,6 +88,9 @@
     },
     "header": {
         "description": "<1>《명일방주》 어시스턴트,</1> <2>자동 스테이지 클리어, 스마트 기반시설 교대,</2> <3>모든 일일 임무를 원클릭으로</3>"
+    },
+    "theme": {
+        "darkMode": "다크 모드"
     },
     "screenshots": {
         "render": {

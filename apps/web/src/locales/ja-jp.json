@@ -35,7 +35,8 @@
             "viewAllWarning": "別の端末用にダウンロードする場合や、システムの判定が誤っている場合は、他のプラットフォームを表示できます。アーキテクチャが異なると、MAA が動作しないことがあります。",
             "mirrorchyanCDKPrompt": "Mirrorちゃん CDK をお持ちですか？",
             "mirrorchyanDownload": "Mirrorちゃん 高速ダウンロードへ",
-            "versionInfoLoadingError": "<1>バージョン情報の読み込みに失敗しました。<br />GitHub Releases からダウンロードを試みてください。</1><2>Github Release へダウンロードする</2>"
+            "versionInfoLoadingError": "バージョン情報を取得できませんでした",
+            "downloadFromGitHub": "GitHub Releases からダウンロード"
         },
         "platformDetect": {
             "detecting": "システムアーキテクチャを検出中...",
@@ -87,6 +88,9 @@
     },
     "header": {
         "description": "<1>「アークナイツ」ゲームアシスタント、</1><2>自動作戦、自動基地シフト、</2><3>日常を一括で放置</3>"
+    },
+    "theme": {
+        "darkMode": "ダークモード"
     },
     "screenshots": {
         "render": {
