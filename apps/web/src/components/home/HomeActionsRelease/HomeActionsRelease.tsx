@@ -39,7 +39,8 @@ import {
 import { useMount } from 'react-use'
 
 // 下载区各按钮统一的最小高度类，保证一排按钮高度一致
-const downloadButtonClassName = 'min-h-[4.75rem] items-center'
+const downloadButtonClassName =
+  'min-h-[4.75rem] items-center max-[400px]:text-lg max-[400px]:px-4'
 
 // 下载区按钮的列容器：按钮 + 底部等高文字槽位（架构提示或占位），
 // 保证各列高度、对齐一致
@@ -339,6 +340,15 @@ const AllPlatformsModal: FC<{
     'release.platformDetect.archIncompatibleConfirm.actions.cancel',
   )
 
+  useEffect(() => {
+    if (!open) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [open, onClose])
+
   return (
     <AnimatePresence>
       {open && (
@@ -406,9 +416,7 @@ const AllPlatformsModal: FC<{
               </GlowButton>
               <GlowButton bordered onClick={onConfirm}>
                 <span className="px-3 py-1 text-sm">
-                  {t(
-                    'release.platformDetect.archIncompatibleConfirm.actions.confirm',
-                  )}
+                  {t('release.buttonLabels.showPlatforms')}
                 </span>
               </GlowButton>
             </div>
@@ -518,9 +526,13 @@ const DownloadButton: FC<{
               'allin-download-button relative isolate overflow-hidden dark:text-white text-stone-800 *:relative *:z-10',
           )}
         >
-          <div className="flex flex-col items-start whitespace-nowrap">
+          <div className="flex flex-col items-start whitespace-normal text-left">
             <div className="flex items-center -ml-1">
-              <Icon icon={platform.platform.icon} fontSize="28px" />
+              <Icon
+                icon={platform.platform.icon}
+                fontSize="28px"
+                className="shrink-0"
+              />
               <span className="ml-2">
                 {t(platform.platform.title)}
                 <span className="mx-1 text-sm">
@@ -747,7 +759,7 @@ export const DownloadButtons: FC<{
       } else if (!isCurrentPlatform) {
         footer = (
           <motion.span
-            className="inline-flex items-center whitespace-nowrap text-red-500 dark:text-red-400"
+            className="inline-flex items-center whitespace-nowrap text-red-700 dark:text-red-300"
             initial={{ opacity: 0, y: -10 }}
             animate={viewAll ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
             transition={{
@@ -853,7 +865,7 @@ export const DownloadButtons: FC<{
       className={className}
       href={`https://mirrorchyan.com/${mirrorchyanLang}/projects?rid=MAA&${mirrorchyanPlatformQuery}&channel=stable&source=maaplus-download`}
     >
-      <div className="text-sm">
+      <div className="text-sm whitespace-normal">
         <p>
           <i>{t('release.buttonLabels.mirrorchyanCDKPrompt')}</i>
         </p>
@@ -888,7 +900,7 @@ export const DownloadButtons: FC<{
     // 外层容器：改为纵向排列 (flex-col)，负责控制上下两排的整体高度和间距
     <motion.div
       layout="position" // ✅ 防止高度参与 layout 计算
-      className="w-full flex flex-col justify-center items-center gap-x-4 max-h-[50vh]"
+      className="w-full flex flex-col justify-center items-center gap-x-4"
     >
       {/* 第一排 */}
       <motion.div
@@ -960,6 +972,7 @@ export const DownloadButtons: FC<{
       {/*这里便把条件渲染给去掉了，改成根据`viewAll`的值使用不同的动画。*/}
       <motion.div
         key="view-all-content"
+        inert={!viewAll}
         initial={false} // ✅ 防止首次动画
         animate={
           viewAll

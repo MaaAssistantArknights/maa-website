@@ -156,7 +156,7 @@ html:not(.dark) {
     hsl(360, 100%, 66%)
   );
   animation: allin-download-button-gradient var(--allin-download-duration)
-    linear infinite reverse !important;
+    linear infinite reverse;
 }
 
 .allin-download-button::after {

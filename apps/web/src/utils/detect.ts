@@ -112,7 +112,7 @@ export const detectPlatform = async (): Promise<
   let userAgentData:
     | {
         platform: string
-        architecture: string
+        architecture?: string
       }
     | undefined
 
@@ -138,14 +138,14 @@ export const detectPlatform = async (): Promise<
       return 'macos-universal'
     }
 
-    if (platform === 'Windows') {
+    if (platform === 'Windows' && architecture) {
       if (architecture.startsWith('arm')) {
         return 'windows-arm64'
       }
       return 'windows-x64'
     }
 
-    if (platform === 'Linux') {
+    if (platform === 'Linux' && architecture) {
       if (architecture.startsWith('arm')) {
         return 'linux-aarch64'
       }

@@ -28,9 +28,9 @@ function App() {
   return (
     <ThemeProvider>
       <LayoutStateProvider>
-        <main className="h-full max-h-screen overflow-hidden dark:bg-[#080808] bg-[#f5f5f5] transition-colors duration-300">
+        <main className="relative h-full overflow-x-hidden overflow-y-auto dark:bg-[#080808] bg-[#f5f5f5] transition-colors duration-300">
           <motion.div
-            className="fixed top-4 right-4 flex items-center gap-2 z-50"
+            className="absolute top-4 right-4 flex items-center gap-2 z-50"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -38,7 +38,7 @@ function App() {
             <LanguageToggle />
             <ThemeToggle />
           </motion.div>
-          <section className="h-screen min-h-80 w-full relative">
+          <section className="h-full min-h-80 w-full relative">
             <HomeHero />
           </section>
         </main>

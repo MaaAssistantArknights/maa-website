@@ -31,7 +31,8 @@
             "viewAll": "다른 플랫폼",
             "collapse": "접기",
             "viewAllPlatforms": "다른 플랫폼",
-            "viewAllWarning": "자신이 무엇을 하고 있는지 모른다면, 다른 플랫폼을 펼치지 마세요.",
+            "showPlatforms": "다른 플랫폼 보기",
+            "viewAllWarning": "다른 기기용으로 다운로드하거나 시스템이 잘못 감지된 경우 다른 플랫폼을 확인하세요. 아키텍처가 맞지 않으면 MAA가 실행되지 않을 수 있습니다.",
             "mirrorchyanCDKPrompt": "MirrorChyan CDK가 있나요?",
             "mirrorchyanDownload": "MirrorChyan 고속 다운로드로 이동",
             "versionInfoLoadingError": "<1>버전 정보를 불러오지 못했습니다. 시도해 보세요</1><2>GitHub Releases에서 다운로드하기</2>"
@@ -89,7 +90,7 @@
     },
     "screenshots": {
         "render": {
-            "failure": "MAA 스크린샷 렌더링에 실패했습니다. GPU 가속이 비활성화되어 있나요?"
+            "failure": "MAA 미리보기를 불러오지 못했어요. 페이지를 새로고침해 주세요."
         }
     },
     "footer": {

@@ -1,6 +1,7 @@
 import React, {
   RefObject,
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -33,7 +34,7 @@ export const LayoutStateProvider: React.FC<{ children: React.ReactNode }> = ({
   // 测量内容宽度，
   // 先临时将class设为传入值（通常是使得这个元素最宽的值），
   // 然后测量该元素的宽度加父元素的margin（目前写死，以后可能改得通用些）
-  const measure = () => {
+  const measure = useCallback(() => {
     const ref = targetRef.current
     const el = ref?.current
     if (!el) return
@@ -62,16 +63,16 @@ export const LayoutStateProvider: React.FC<{ children: React.ReactNode }> = ({
     setTimeout(() => {
       setIsWidthOverflow(window.innerWidth < totalWidth)
     }, 0) // 异步测量窗口宽度
-  }
+  }, [])
 
-  const registerWidthCheck = (
-    ref: RefObject<HTMLElement | null>,
-    measureClass: string,
-  ) => {
-    targetRef.current = ref
-    targetMeasureClass.current = measureClass
-    measure()
-  }
+  const registerWidthCheck = useCallback(
+    (ref: RefObject<HTMLElement | null>, measureClass: string) => {
+      targetRef.current = ref
+      targetMeasureClass.current = measureClass
+      measure()
+    },
+    [measure],
+  )
 
   // 初始加载和切换语言时，更新宽度
   useEffect(() => {
@@ -82,7 +83,7 @@ export const LayoutStateProvider: React.FC<{ children: React.ReactNode }> = ({
       window.addEventListener('load', handleLoad)
       return () => window.removeEventListener('load', handleLoad)
     }
-  }, [t])
+  }, [t, measure])
 
   // 窗口 resize
   useEffect(() => {

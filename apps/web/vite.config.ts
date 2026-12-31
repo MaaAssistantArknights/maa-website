@@ -31,12 +31,6 @@ export default defineConfig({
           ],
           monitor: ['@sentry/react', 'react-ga-neo'],
           three: ['three'],
-          three_tool: [
-            '@react-three/fiber',
-            '@react-three/drei',
-            '@react-three/postprocessing',
-            'postprocessing',
-          ],
         },
       },
     },
