@@ -28,6 +28,7 @@
     "release": {
         "buttonLabels": {
             "download": "Download",
+            "otherDevice": "Choose a version for another device",
             "viewAll": "Other Platforms",
             "collapse": "Collapse",
             "viewAllPlatforms": "Other Platforms",
@@ -39,6 +40,7 @@
             "downloadFromGitHub": "Download from GitHub Releases"
         },
         "platformDetect": {
+            "noPackage": "No installer found for this device",
             "detecting": "Detecting system architecture...",
             "failure": "No downloads available for your current architecture",
             "archIncompatible": "Incompatible with your system architecture",

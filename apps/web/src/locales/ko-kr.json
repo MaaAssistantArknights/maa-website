@@ -28,6 +28,7 @@
     "release": {
         "buttonLabels": {
             "download": "다운로드",
+            "otherDevice": "다른 기기용 버전 선택",
             "viewAll": "다른 플랫폼",
             "collapse": "접기",
             "viewAllPlatforms": "다른 플랫폼",
@@ -39,6 +40,7 @@
             "downloadFromGitHub": "GitHub Releases에서 다운로드"
         },
         "platformDetect": {
+            "noPackage": "이 기기용 설치 파일을 찾을 수 없어요",
             "detecting": "시스템 아키텍처 매칭 중...",
             "failure": "현재 아키텍처에서 사용 가능한 다운로드 링크를 찾을 수 없어요",
             "archIncompatible": "현재 시스템 아키텍처에서는 지원되지 않아요",

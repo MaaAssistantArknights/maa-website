@@ -28,6 +28,7 @@
     "release": {
         "buttonLabels": {
             "download": "下载",
+            "otherDevice": "为其他设备选择版本",
             "viewAll": "其他平台",
             "collapse": "收起",
             "viewAllPlatforms": "其他平台",
@@ -39,6 +40,7 @@
             "downloadFromGitHub": "前往 GitHub Releases 下载"
         },
         "platformDetect": {
+            "noPackage": "未找到适用于本机的安装包",
             "detecting": "正在匹配系统架构...",
             "failure": "未找到当前架构的可用下载链接",
             "archIncompatible": "不支持您当前的系统架构",
